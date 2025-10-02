@@ -44,7 +44,18 @@ class GemmaRotaryEmbedding(nn.Module):
         self.max_position_embeddings = max_position_embeddings
         self.base = base
         inv_freq = 1.0 / ( self.base ** (torch.arange(0, self.dim, 2, dtype=torch.int64).float() / self.dim) )            
-    
+    @torch.no_grad() # decorator which disables gradient calculation
     def forward(
+        self, x : torch.Tensor, position_ids: torch.Tensor)-> Tuple[torch.Tensor, torch.Tensor]:
+        self.inv_freq.to(x.device)
         
-    )
+        inv_freq_expanded = (
+            self.inv_freq[None, :, None].float().expand(position_ids.shape[0], -1, 1)
+        )
+    def rotate_half()
+    
+    def apply_rotarry_pos_emb()
+    
+    class KVCache: 
+        
+        
